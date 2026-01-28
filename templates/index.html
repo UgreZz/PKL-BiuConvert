@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiuConvert - Konversi Dokumen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-exchange-alt"></i>
+                <div class="logo-text">BiuConvert</div>
+            </div>
+            <p class="tagline">Konversi dokumen dengan cepat dan mudah. Dukungan format DOCX, PDF, PNG, dan JPG dengan kualitas terbaik.</p>
+        </header>
+
+        <main class="converter-container">
+            <div class="converter-header">
+                <div>
+                    <h1 class="converter-title">Konversi Dokumen</h1>
+                    <p class="converter-subtitle">Pilih jenis konversi dan unggah file Anda</p>
+                </div>
+                <div class="conversion-stats">
+                    <div class="stat">
+                        <div class="stat-value">4.8/5</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">50K+</div>
+                        <div class="stat-label">Pengguna</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">1M+</div>
+                        <div class="stat-label">File</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="converter-body">
+                <div class="conversion-section">
+                    <h2 class="section-title"><i class="fas fa-file-word"></i> Dari DOCX</h2>
+                    <div class="conversion-types">
+                        <div class="conversion-option" data-conversion="docx_to_pdf">
+                            <div class="conversion-info">
+                                <div class="conversion-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div class="conversion-details">
+                                    <h3>DOCX ke PDF</h3>
+                                    <p>Konversi dokumen Word ke format PDF</p>
+                                    <div class="format-badge">
+                                        <span class="badge">PDF</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="convert-btn">Pilih</button>
+                        </div>
+                        <div class="conversion-option" data-conversion="docx_to_image">
+                            <div class="conversion-info">
+                                <div class="conversion-icon">
+                                    <i class="fas fa-images"></i>
+                                </div>
+                                <div class="conversion-details">
+                                    <h3>DOCX ke Gambar</h3>
+                                    <p>Konversi dokumen Word ke PNG/JPG</p>
+                                    <div class="format-badge">
+                                        <span class="badge">PNG</span>
+                                        <span class="badge">JPG</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="convert-btn">Pilih</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conversion-section">
+                    <h2 class="section-title"><i class="fas fa-file-pdf"></i> Dari PDF</h2>
+                    <div class="conversion-types">
+                        <div class="conversion-option" data-conversion="pdf_to_image">
+                            <div class="conversion-info">
+                                <div class="conversion-icon">
+                                    <i class="fas fa-images"></i>
+                                </div>
+                                <div class="conversion-details">
+                                    <h3>PDF ke Gambar</h3>
+                                    <p>Konversi PDF ke PNG/JPG (per halaman)</p>
+                                    <div class="format-badge">
+                                        <span class="badge">PNG</span>
+                                        <span class="badge">JPG</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="convert-btn">Pilih</button>
+                        </div>
+                        <div class="conversion-option" data-conversion="pdf_to_docx">
+                            <div class="conversion-info">
+                                <div class="conversion-icon">
+                                    <i class="fas fa-file-word"></i>
+                                </div>
+                                <div class="conversion-details">
+                                    <h3>PDF ke DOCX</h3>
+                                    <p>Konversi PDF ke dokumen Word yang dapat diedit</p>
+                                    <div class="format-badge">
+                                        <span class="badge">DOCX</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="convert-btn">Pilih</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="file-upload-section">
+                    <h2 class="section-title"><i class="fas fa-cloud-upload-alt"></i> Unggah File</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-file-upload"></i>
+                        <h3>Seret dan lepas file di sini</h3>
+                        <p>atau</p>
+                        <button class="browse-btn" id="browseBtn">Jelajahi File</button>
+                        <p class="format-info" id="formatInfo">Format yang didukung: .docx, .pdf, .png, .jpg (Maks. 10MB)</p>
+                        <input type="file" id="fileInput" style="display: none;">
+                    </div>
+                    
+                    <div class="selected-file" id="selectedFile">
+                        <i class="fas fa-file"></i>
+                        <div class="file-info">
+                            <h4 id="fileName">Nama file akan muncul di sini</h4>
+                            <p id="fileSize">Ukuran file akan muncul di sini</p>
+                        </div>
+                    </div>
+
+                    <div class="selected-conversion" id="selectedConversion">
+                        <!-- Pilihan konversi akan muncul di sini -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn convert-now-btn" id="convertNowBtn">Konversi Sekarang</button>
+                <button class="action-btn reset-btn" id="resetBtn">Reset</button>
+            </div>
+
+            <div class="processing-section" id="processingSection">
+                <div class="processing-icon">
+                    <i class="fas fa-cog fa-spin"></i>
+                </div>
+                <h2>Mengonversi File Anda</h2>
+                <p>Harap tunggu sebentar, file Anda sedang diproses...</p>
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                <p id="progressText">0% selesai</p>
+            </div>
+
+            <div class="result-section" id="resultSection">
+                <div class="result-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 id="resultTitle">Konversi Berhasil!</h2>
+                <p id="resultMessage">File Anda telah berhasil dikonversi. Silakan unduh hasilnya.</p>
+                <div id="imagePreviews" class="image-previews" style="display: none;">
+                    <!-- Preview gambar akan muncul di sini -->
+                </div>
+                <div class="result-buttons" id="resultButtons">
+                    <!-- Tombol download akan ditambahkan oleh JavaScript -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>BiuConvert &copy; 2023 - Konversi dokumen cepat dan aman</p>
+            <div class="feature-list">
+                <div class="feature">DOCX ke PDF</div>
+                <div class="feature">DOCX ke PNG/JPG</div>
+                <div class="feature">PDF ke PNG/JPG</div>
+                <div class="feature">PDF ke DOCX</div>
+                <div class="feature">Aman & Privasi</div>
+                <div class="feature">Tanpa batas ukuran</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal untuk Preview Gambar -->
+    <div id="imagePreviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-images"></i> Preview Gambar</h3>
+                <button class="close-modal" id="closeModal">Tutup</button>
+            </div>
+            <div id="modalImages" class="modal-images-container">
+                <!-- Gambar akan dimuat di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript External -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
